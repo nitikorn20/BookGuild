@@ -17,7 +17,6 @@ import type {
   RoadmapPhase,
   RoutineWeek,
 } from '../types'
-import { findCharacter } from '../games/fire-emblem-three-houses/data'
 
 type SectionProps = {
   eyebrow?: string
@@ -93,8 +92,8 @@ export function CharacterCard({ character }: { character: Character }) {
   )
 }
 
-export function CharacterMini({ id }: { id: CharacterId }) {
-  const character = findCharacter(id)
+export function CharacterMini({ id, characters }: { id: CharacterId; characters: Character[] }) {
+  const character = findCharacter(characters, id)
   if (!character) return null
 
   return (
@@ -128,11 +127,11 @@ export function DeployTable({ rows }: { rows: { size: string; members: string[] 
   )
 }
 
-export function ClassTreeList({ paths }: { paths: ClassPath[] }) {
+export function ClassTreeList({ paths, characters }: { paths: ClassPath[]; characters: Character[] }) {
   return (
     <div className="accordion-list">
       {paths.map((path) => {
-        const character = findCharacter(path.characterId)
+        const character = findCharacter(characters, path.characterId)
         return (
           <details key={path.characterId} className="accordion-card">
             <summary>
@@ -228,13 +227,14 @@ type SearchableGuideProps = {
   title: string
   items: GuideItem[]
   placeholder: string
+  characters: Character[]
 }
 
-export function SearchableGuide({ title, items, placeholder }: SearchableGuideProps) {
+export function SearchableGuide({ title, items, placeholder, characters }: SearchableGuideProps) {
   const [query, setQuery] = useState('')
   const normalized = query.trim().toLowerCase()
   const filtered = items.filter((item) => {
-    const character = findCharacter(item.characterId)
+    const character = findCharacter(characters, item.characterId)
     const haystack = [character?.name, character?.shortName, ...item.items, item.notes]
       .filter(Boolean)
       .join(' ')
@@ -255,7 +255,7 @@ export function SearchableGuide({ title, items, placeholder }: SearchableGuidePr
       </label>
       <div className="guide-grid">
         {filtered.map((item) => {
-          const character = findCharacter(item.characterId)
+          const character = findCharacter(characters, item.characterId)
           return (
             <article key={item.characterId} className="guide-card">
               <div className="guide-card-header">
@@ -368,4 +368,8 @@ export function ChecklistPanel({
 
 function isObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
+}
+
+function findCharacter(characters: Character[], id: CharacterId) {
+  return characters.find((character) => character.id === id)
 }

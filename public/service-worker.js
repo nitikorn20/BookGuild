@@ -1,4 +1,4 @@
-const cacheName = 'bookguild-fe3h-v3'
+const cacheName = 'bookguild-fe3h-v4'
 const appShell = [
   './',
   './index.html',
@@ -8,6 +8,8 @@ const appShell = [
   './pwa-192.png',
   './pwa-512.png',
   './assets/items/black-eagle-crest.svg',
+  './assets/items/blue-lion-crest.svg',
+  './assets/items/golden-deer-crest.svg',
   './assets/items/tactical-map.svg',
   './assets/characters/byleth.svg',
   './assets/characters/edelgard.svg',
@@ -20,6 +22,21 @@ const appShell = [
   './assets/characters/shamir.svg',
   './assets/characters/lysithea.svg',
   './assets/characters/caspar.svg',
+  './assets/characters/dimitri.svg',
+  './assets/characters/dedue.svg',
+  './assets/characters/felix.svg',
+  './assets/characters/mercedes.svg',
+  './assets/characters/sylvain.svg',
+  './assets/characters/ingrid.svg',
+  './assets/characters/annette.svg',
+  './assets/characters/ashe.svg',
+  './assets/characters/claude.svg',
+  './assets/characters/hilda.svg',
+  './assets/characters/marianne.svg',
+  './assets/characters/leonie.svg',
+  './assets/characters/raphael.svg',
+  './assets/characters/ignatz.svg',
+  './assets/characters/lorenz.svg',
 ]
 
 self.addEventListener('install', (event) => {

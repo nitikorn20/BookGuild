@@ -13,18 +13,7 @@ export type TabId =
   | 'tea'
   | 'equipment'
 
-export type CharacterId =
-  | 'byleth'
-  | 'edelgard'
-  | 'hubert'
-  | 'petra'
-  | 'bernadetta'
-  | 'dorothea'
-  | 'linhardt'
-  | 'ferdinand'
-  | 'shamir'
-  | 'lysithea'
-  | 'caspar'
+export type CharacterId = string
 
 export type Character = {
   id: CharacterId
@@ -39,6 +28,48 @@ export type Character = {
   focus: string[]
   image: string
   tags: string[]
+}
+
+export type HouseGuide = {
+  slug: string
+  title: string
+  subtitle: string
+  house: string
+  shortHouse: string
+  colorName: string
+  accent: string
+  heroTitle: string
+  heroDescription: string
+  spoilerNote: string
+  primaryTeamIds: CharacterId[]
+  optionalSlotIds: CharacterId[]
+  defaultOptionalSlot: CharacterId
+  characters: Character[]
+  classPaths: ClassPath[]
+  deployPriority: DeployPriorityRow[]
+  roadmap: RoadmapPhase[]
+  routine: RoutineWeek[]
+  supports: SupportGuide
+  spoilerDetails: SpoilerDetails
+  gifts: GuideItem[]
+  teaTopics: GuideItem[]
+  checklist: ChecklistItem[]
+}
+
+export type DeployPriorityRow = {
+  size: string
+  members: string[]
+}
+
+export type SupportGuide = {
+  sSupport: Array<{ name: string; note: string }>
+  pairings: string[]
+}
+
+export type SpoilerDetails = {
+  routeWarning: string
+  routes: Array<{ name: string; note: string }>
+  supportWarnings: string[]
 }
 
 export type ClassPath = {

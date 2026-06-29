@@ -93,6 +93,7 @@ li + li {
 }
 
 .app-shell {
+  --house-accent: var(--crimson);
   width: min(100%, 1040px);
   margin: 0 auto;
   padding: 16px 14px calc(96px + env(safe-area-inset-bottom));
@@ -145,6 +146,62 @@ li + li {
   background: rgba(215, 181, 109, 0.13);
 }
 
+.house-selector {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(150px, 1fr));
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  margin: 0 0 14px;
+  padding: 2px 0 5px;
+}
+
+.house-selector::-webkit-scrollbar {
+  display: none;
+}
+
+.house-selector button {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  grid-template-rows: auto auto;
+  align-items: center;
+  column-gap: 9px;
+  min-width: 150px;
+  min-height: 62px;
+  padding: 9px 10px;
+  text-align: left;
+}
+
+.house-selector button.active {
+  border-color: rgba(215, 181, 109, 0.62);
+  border-color: color-mix(in srgb, var(--house-accent) 70%, var(--gold));
+  background: rgba(215, 181, 109, 0.12);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--house-accent) 32%, transparent), rgba(215, 181, 109, 0.08)),
+    var(--surface-2);
+}
+
+.house-selector img {
+  grid-row: span 2;
+  width: 34px;
+  height: 34px;
+}
+
+.house-selector span {
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.house-selector strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 main {
   display: grid;
   gap: 16px;
@@ -163,6 +220,10 @@ main {
   padding: 20px;
   background:
     linear-gradient(135deg, rgba(185, 35, 53, 0.36), rgba(17, 19, 26, 0.66)),
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 16px),
+    var(--surface);
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--house-accent) 36%, transparent), rgba(17, 19, 26, 0.66)),
     repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 16px),
     var(--surface);
   box-shadow: var(--shadow);
@@ -279,6 +340,7 @@ main {
   border-color: rgba(215, 181, 109, 0.62);
   color: #fff4cf;
   background: linear-gradient(180deg, rgba(185, 35, 53, 0.72), rgba(127, 24, 39, 0.82));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--house-accent) 72%, transparent), rgba(127, 24, 39, 0.82));
 }
 
 .mini-grid {
@@ -330,7 +392,7 @@ main {
 
 .priority-list article {
   padding: 12px;
-  border-left: 3px solid var(--crimson);
+  border-left: 3px solid var(--house-accent);
   background: var(--surface-2);
 }
 
@@ -642,7 +704,7 @@ tr:last-child td {
   margin-top: 5px;
   border: 3px solid var(--gold);
   border-radius: 999px;
-  background: var(--crimson);
+  background: var(--house-accent);
 }
 
 .timeline-item h3,

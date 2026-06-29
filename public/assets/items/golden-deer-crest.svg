@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Golden Deer crest">
+  <rect width="128" height="128" rx="22" fill="#2a2614"/>
+  <path d="M64 13 101 32v32c0 23-14 40-37 51-23-11-37-28-37-51V32l37-19Z" fill="#d7b56d" stroke="#f2f0e8" stroke-width="5"/>
+  <path d="M45 43c11 3 14 14 19 26 5-12 8-23 19-26-4 9-5 20-2 34-5 10-11 17-17 22-6-5-12-12-17-22 3-14 2-25-2-34Z" fill="#3d3216"/>
+  <path d="M36 30c10 4 17 12 20 23M92 30c-10 4-17 12-20 23" fill="none" stroke="#3d3216" stroke-width="6" stroke-linecap="round"/>
+</svg>

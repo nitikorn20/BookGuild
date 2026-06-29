@@ -12,7 +12,7 @@ import {
   Swords,
   Users,
 } from 'lucide-react'
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type CSSProperties } from 'react'
 import {
   CharacterCard,
   ChecklistPanel,
@@ -25,23 +25,14 @@ import {
   Section,
 } from './components/GuideComponents'
 import {
-  checklist,
-  classPaths,
-  deployPriority,
-  equipmentNotes,
-  gameGuide,
-  optionalSlotIds,
-  primaryTeamIds,
-  roadmap,
-  routine,
-  supports,
-  spoilerDetails,
-  teaTopics,
-  gifts,
+  defaultGuide,
+  equipmentFor,
   findCharacter,
+  findGuide,
+  houseGuides,
 } from './games/fire-emblem-three-houses/data'
 import { useProgress } from './hooks/useProgress'
-import type { Character, CharacterId, NavItem, TabId } from './types'
+import type { Character, CharacterId, HouseGuide, NavItem, SpoilerDetails, SupportGuide, TabId } from './types'
 import { assetPath } from './utils/assetPath'
 
 const primaryNav: NavItem[] = [
@@ -63,17 +54,20 @@ const moreNav: NavItem[] = [
 
 function App() {
   const [activeTab, setActiveTab] = useState<TabId>('home')
-  const [optionalSlot, setOptionalSlot] = useState<CharacterId>('ferdinand')
+  const [activeGuideSlug, setActiveGuideSlug] = useState(defaultGuide.slug)
+  const [optionalSlots, setOptionalSlots] = useState<Record<string, CharacterId>>({})
   const [showSpoilers, setShowSpoilers] = useState(false)
-  const progress = useProgress(checklist)
+  const guide = findGuide(activeGuideSlug)
+  const optionalSlot = optionalSlots[guide.slug] ?? guide.defaultOptionalSlot
+  const progress = useProgress(guide.checklist, guide.slug)
 
   const primaryTeam = useMemo(
     () =>
-      primaryTeamIds
-        .map((id) => (id === 'ferdinand' ? optionalSlot : id))
-        .map((id) => findCharacter(id))
+      guide.primaryTeamIds
+        .map((id) => (id === guide.defaultOptionalSlot ? optionalSlot : id))
+        .map((id) => findCharacter(guide, id))
         .filter((character): character is Character => Boolean(character)),
-    [optionalSlot],
+    [guide, optionalSlot],
   )
 
   function openTab(tab: TabId) {
@@ -81,13 +75,22 @@ function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
+  function setOptionalSlot(id: CharacterId) {
+    setOptionalSlots((current) => ({ ...current, [guide.slug]: id }))
+  }
+
+  function selectGuide(slug: string) {
+    setActiveGuideSlug(slug)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   return (
-    <div className="app-shell">
+    <div className="app-shell" style={{ '--house-accent': guide.accent } as CSSProperties}>
       <header className="app-header">
         <div>
           <span className="app-kicker">BookGuild</span>
-          <h1>{gameGuide.title}</h1>
-          <p>{gameGuide.subtitle}</p>
+          <h1>{guide.title}</h1>
+          <p>{guide.subtitle}</p>
         </div>
         <button
           type="button"
@@ -100,6 +103,8 @@ function App() {
         </button>
       </header>
 
+      <HouseSelector activeSlug={guide.slug} onSelect={selectGuide} />
+
       <main>
         {moreNav.some((item) => item.id === activeTab) ? (
           <SecondaryNav activeTab={activeTab} onOpen={openTab} />
@@ -107,6 +112,7 @@ function App() {
 
         {activeTab === 'home' ? (
           <HomePage
+            guide={guide}
             progressPercent={progress.percent}
             doneCount={progress.doneCount}
             optionalSlot={optionalSlot}
@@ -116,27 +122,29 @@ function App() {
           />
         ) : null}
 
-        {activeTab === 'team' ? <TeamPage optionalSlot={optionalSlot} setOptionalSlot={setOptionalSlot} /> : null}
+        {activeTab === 'team' ? (
+          <TeamPage guide={guide} optionalSlot={optionalSlot} setOptionalSlot={setOptionalSlot} />
+        ) : null}
 
         {activeTab === 'roadmap' ? (
-          <Section eyebrow="Month guide" title="Chapter / Month Roadmap">
-            <RoadmapList phases={roadmap} />
+          <Section eyebrow="Month guide" title={`${guide.shortHouse} Roadmap`}>
+            <RoadmapList phases={guide.roadmap} />
           </Section>
         ) : null}
 
         {activeTab === 'checklist' ? (
-          <Section eyebrow="Local progress" title="Checklist">
+          <Section eyebrow="Local progress" title={`${guide.shortHouse} Checklist`}>
             <div className="progress-summary">
               <ProgressRing percent={progress.percent} />
               <div>
                 <h3>
-                  {progress.doneCount}/{checklist.length} tasks done
+                  {progress.doneCount}/{guide.checklist.length} tasks done
                 </h3>
-                <p>บันทึกใน localStorage ของ Safari/Browser เครื่องนี้ ไม่มี backend</p>
+                <p>บันทึกแยกตามบ้านใน localStorage ของ Safari/Browser เครื่องนี้ ไม่มี backend</p>
               </div>
             </div>
             <ChecklistPanel
-              items={checklist}
+              items={guide.checklist}
               progress={progress.progress}
               onToggle={progress.toggle}
               onReset={progress.reset}
@@ -148,29 +156,46 @@ function App() {
 
         {activeTab === 'more' ? <MorePage onOpen={openTab} /> : null}
         {activeTab === 'classes' ? (
-          <Section eyebrow="Build path" title="Class Tree">
-            <ClassTreeList paths={classPaths} />
+          <Section eyebrow="Build path" title={`${guide.shortHouse} Class Tree`}>
+            <ClassTreeList paths={guide.classPaths} characters={guide.characters} />
           </Section>
         ) : null}
         {activeTab === 'routine' ? (
-          <Section eyebrow="Weekly loop" title="Daily / Weekly Routine">
-            <RoutineList weeks={routine} />
+          <Section eyebrow="Weekly loop" title={`${guide.shortHouse} Daily / Weekly Routine`}>
+            <RoutineList weeks={guide.routine} />
           </Section>
         ) : null}
-        {activeTab === 'support' ? <SupportPage showSpoilers={showSpoilers} /> : null}
+        {activeTab === 'support' ? (
+          <SupportPage supports={guide.supports} spoilerDetails={guide.spoilerDetails} showSpoilers={showSpoilers} />
+        ) : null}
         {activeTab === 'gifts' ? (
-          <Section eyebrow="Searchable" title="Gift Guide">
-            <SearchableGuide title="Gift Guide" items={gifts} placeholder="ค้นหา character หรือ item เช่น Rose, Petra" />
+          <Section eyebrow="Searchable" title={`${guide.shortHouse} Gift Guide`}>
+            <SearchableGuide
+              title="Gift Guide"
+              items={guide.gifts}
+              characters={guide.characters}
+              placeholder="ค้นหา character หรือ item เช่น Rose, Petra"
+            />
           </Section>
         ) : null}
         {activeTab === 'tea' ? (
-          <Section eyebrow="Searchable" title="Tea Time Guide">
-            <SearchableGuide title="Tea Time" items={teaTopics} placeholder="ค้นหา topic เช่น Fishing, Opera, Edelgard" />
+          <Section eyebrow="Searchable" title={`${guide.shortHouse} Tea Time Guide`}>
+            <SearchableGuide
+              title="Tea Time"
+              items={guide.teaTopics}
+              characters={guide.characters}
+              placeholder="ค้นหา topic เช่น Training, Opera, Edelgard"
+            />
           </Section>
         ) : null}
         {activeTab === 'equipment' ? (
-          <Section eyebrow="Loadout" title="Equipment">
-            <SearchableGuide title="Equipment" items={equipmentNotes} placeholder="ค้นหา weapon, ring, staff หรือ character" />
+          <Section eyebrow="Loadout" title={`${guide.shortHouse} Equipment`}>
+            <SearchableGuide
+              title="Equipment"
+              items={equipmentFor(guide)}
+              characters={guide.characters}
+              placeholder="ค้นหา weapon, ring, staff หรือ character"
+            />
           </Section>
         ) : null}
       </main>
@@ -191,7 +216,28 @@ function App() {
   )
 }
 
+function HouseSelector({ activeSlug, onSelect }: { activeSlug: string; onSelect: (slug: string) => void }) {
+  return (
+    <nav className="house-selector" aria-label="เลือกบ้าน">
+      {houseGuides.map((guide) => (
+        <button
+          key={guide.slug}
+          type="button"
+          className={activeSlug === guide.slug ? 'active' : ''}
+          onClick={() => onSelect(guide.slug)}
+          aria-pressed={activeSlug === guide.slug}
+        >
+          <img src={houseCrest(guide.slug)} alt="" />
+          <span>{guide.colorName}</span>
+          <strong>{guide.house}</strong>
+        </button>
+      ))}
+    </nav>
+  )
+}
+
 type HomePageProps = {
+  guide: HouseGuide
   progressPercent: number
   doneCount: number
   optionalSlot: CharacterId
@@ -201,6 +247,7 @@ type HomePageProps = {
 }
 
 function HomePage({
+  guide,
   progressPercent,
   doneCount,
   optionalSlot,
@@ -212,14 +259,12 @@ function HomePage({
     <>
       <section className="hero-panel">
         <div className="hero-copy">
-          <span>{gameGuide.house}</span>
-          <h2>มือถือข้างจอยสำหรับรอบแรกบ้านแดง</h2>
-          <p>
-            Team, Class, Gift, Tea Time และ Checklist อยู่ในที่เดียว เน้นอ่านเร็ว แตะง่าย และซ่อนข้อมูลเนื้อเรื่องสำคัญไว้ก่อน
-          </p>
+          <span>{guide.house}</span>
+          <h2>{guide.heroTitle}</h2>
+          <p>{guide.heroDescription}</p>
         </div>
         <div className="hero-art" aria-hidden="true">
-          <img src={assetPath('assets/items/black-eagle-crest.svg')} alt="" />
+          <img src={houseCrest(guide.slug)} alt="" />
         </div>
       </section>
 
@@ -228,20 +273,20 @@ function HomePage({
           <ProgressRing percent={progressPercent} />
           <div>
             <h3>{doneCount} checklist done</h3>
-            <p>Class mastery และ milestone สำคัญ</p>
+            <p>Class mastery และ milestone สำคัญของ {guide.colorName}</p>
           </div>
         </article>
         <article className="stat-card">
           <img src={assetPath('assets/items/tactical-map.svg')} alt="" />
           <div>
-            <h3>Ch.1-3 training</h3>
-            <p>Byleth ฝึก Axe + Flying, Edelgard ฝึก Axe + Authority, Hubert ฝึก Reason</p>
+            <h3>{guide.roadmap[0]?.title ?? 'Early training'}</h3>
+            <p>{guide.roadmap[0]?.goals.slice(0, 3).join(', ')}</p>
           </div>
         </article>
       </div>
 
-      <Section eyebrow="Team setup" title="Main Team" compact>
-        <SlotPicker optionalSlot={optionalSlot} setOptionalSlot={setOptionalSlot} />
+      <Section eyebrow="Team setup" title={`${guide.shortHouse} Main Team`} compact>
+        <SlotPicker guide={guide} optionalSlot={optionalSlot} setOptionalSlot={setOptionalSlot} />
         <div className="mini-grid">
           {primaryTeam.map((character) => (
             <div key={character.id} className="mini-card">
@@ -255,7 +300,7 @@ function HomePage({
 
       <Section eyebrow="Roadmap" title="Next Priorities" compact>
         <div className="priority-list">
-          {roadmap.slice(0, 3).map((phase) => (
+          {guide.roadmap.slice(0, 3).map((phase) => (
             <article key={phase.id}>
               <h3>{phase.title}</h3>
               <p>{phase.summary}</p>
@@ -266,13 +311,7 @@ function HomePage({
 
       <Section eyebrow="Spoiler mode" title="Route Notes" compact>
         <div className="notice-card">
-          {showSpoilers ? (
-            <p>
-              Black Eagles มีทางแยกเนื้อเรื่องภายหลัง จึงแยกข้อมูลที่อาจสปอยล์ไว้ในหน้า Support และ Route Notes
-            </p>
-          ) : (
-            <p>{gameGuide.spoilerNote}</p>
-          )}
+          {showSpoilers ? <p>{guide.spoilerDetails.routeWarning}</p> : <p>{guide.spoilerNote}</p>}
         </div>
       </Section>
     </>
@@ -280,18 +319,19 @@ function HomePage({
 }
 
 type TeamPageProps = {
+  guide: HouseGuide
   optionalSlot: CharacterId
   setOptionalSlot: (id: CharacterId) => void
 }
 
-function TeamPage({ optionalSlot, setOptionalSlot }: TeamPageProps) {
-  const teamIds = primaryTeamIds.map((id) => (id === 'ferdinand' ? optionalSlot : id))
-  const team = teamIds.map((id) => findCharacter(id)).filter((character): character is Character => Boolean(character))
+function TeamPage({ guide, optionalSlot, setOptionalSlot }: TeamPageProps) {
+  const teamIds = guide.primaryTeamIds.map((id) => (id === guide.defaultOptionalSlot ? optionalSlot : id))
+  const team = teamIds.map((id) => findCharacter(guide, id)).filter((character): character is Character => Boolean(character))
 
   return (
     <>
-      <Section eyebrow="Roster" title="Team Page">
-        <SlotPicker optionalSlot={optionalSlot} setOptionalSlot={setOptionalSlot} />
+      <Section eyebrow="Roster" title={`${guide.shortHouse} Team`}>
+        <SlotPicker guide={guide} optionalSlot={optionalSlot} setOptionalSlot={setOptionalSlot} />
         <div className="character-grid">
           {team.map((character) => (
             <CharacterCard key={character.id} character={character} />
@@ -299,17 +339,17 @@ function TeamPage({ optionalSlot, setOptionalSlot }: TeamPageProps) {
         </div>
       </Section>
       <Section eyebrow="ลำดับลงสนาม" title="จัดทีมตามจำนวนช่องที่ลงได้">
-        <DeployTable rows={deployPriority} />
+        <DeployTable rows={guide.deployPriority} />
       </Section>
     </>
   )
 }
 
-function SlotPicker({ optionalSlot, setOptionalSlot }: TeamPageProps) {
+function SlotPicker({ guide, optionalSlot, setOptionalSlot }: TeamPageProps) {
   return (
-    <div className="slot-picker" aria-label="ตัวเลือกช่องที่ 8">
-      {optionalSlotIds.map((id) => {
-        const character = findCharacter(id)
+    <div className="slot-picker" aria-label="ตัวเลือกช่องยืดหยุ่น">
+      {guide.optionalSlotIds.map((id) => {
+        const character = findCharacter(guide, id)
         return (
           <button
             key={id}
@@ -365,7 +405,15 @@ function SecondaryNav({ activeTab, onOpen }: { activeTab: TabId; onOpen: (tab: T
   )
 }
 
-function SupportPage({ showSpoilers }: { showSpoilers: boolean }) {
+function SupportPage({
+  supports,
+  spoilerDetails,
+  showSpoilers,
+}: {
+  supports: SupportGuide
+  spoilerDetails: SpoilerDetails
+  showSpoilers: boolean
+}) {
   return (
     <Section eyebrow="Relationship" title="Support และ Romance">
       <div className="support-grid">
@@ -417,6 +465,12 @@ function SupportPage({ showSpoilers }: { showSpoilers: boolean }) {
       )}
     </Section>
   )
+}
+
+function houseCrest(slug: string) {
+  if (slug === 'blue-lions') return assetPath('assets/items/blue-lion-crest.svg')
+  if (slug === 'golden-deer') return assetPath('assets/items/golden-deer-crest.svg')
+  return assetPath('assets/items/black-eagle-crest.svg')
 }
 
 export default App

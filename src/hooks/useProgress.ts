@@ -1,23 +1,40 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { ChecklistItem, ProgressState } from '../types'
 
-const storageKey = 'bookguild.fire-emblem-three-houses.progress.v1'
+function storageKey(scope: string) {
+  return `bookguild.fire-emblem-three-houses.${scope}.progress.v1`
+}
 
-function readProgress(): ProgressState {
+function readProgress(key: string): ProgressState {
   try {
-    const raw = localStorage.getItem(storageKey)
+    const raw = localStorage.getItem(key)
     return raw ? (JSON.parse(raw) as ProgressState) : {}
   } catch {
     return {}
   }
 }
 
-export function useProgress(items: ChecklistItem[]) {
-  const [progress, setProgress] = useState<ProgressState>(() => readProgress())
+export function useProgress(items: ChecklistItem[], scope: string) {
+  const key = storageKey(scope)
+  const [progress, setProgress] = useState<ProgressState>(() => readProgress(key))
+  const previousKey = useRef(key)
+  const skipWrite = useRef(false)
 
   useEffect(() => {
-    localStorage.setItem(storageKey, JSON.stringify(progress))
-  }, [progress])
+    if (previousKey.current !== key) {
+      previousKey.current = key
+      skipWrite.current = true
+      setProgress(readProgress(key))
+    }
+  }, [key])
+
+  useEffect(() => {
+    if (skipWrite.current) {
+      skipWrite.current = false
+      return
+    }
+    localStorage.setItem(key, JSON.stringify(progress))
+  }, [key, progress])
 
   const doneCount = useMemo(
     () => items.filter((item) => progress[item.id]).length,
@@ -47,6 +64,7 @@ export function useProgress(items: ChecklistItem[]) {
       {
         app: 'BookGuild',
         guide: 'fire-emblem-three-houses',
+        scope,
         exportedAt: new Date().toISOString(),
         progress,
       },

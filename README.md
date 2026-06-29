@@ -3,9 +3,9 @@
 Mobile-first PWA companion guide collection. The first guide is:
 
 - `Fire Emblem: Three Houses`
-- House: `Black Eagles`
+- Houses: `Black Eagles`, `Blue Lions`, `Golden Deer`
 - Mode: spoiler-safe first playthrough
-- Default team slot 8: `Ferdinand`
+- Per-house team, class tree, roadmap, routine, support, gift, tea, equipment, and checklist
 
 The app is static only: no backend, no database, no copyrighted game images in the repo. Progress is saved in browser `localStorage`.
 
@@ -13,13 +13,14 @@ The app is static only: no backend, no database, no copyrighted game images in t
 
 - iPhone-first responsive UI with safe-area bottom navigation
 - Add to Home Screen support through PWA manifest and service worker
+- House selector for switching one playthrough context at a time
 - Team cards with original SVG portrait placeholders
 - Class Tree accordion
 - Chapter / Month Roadmap
 - Daily / Weekly Routine checklist guidance
 - Support / Romance notes with spoiler-safe toggle
 - Searchable Gift, Tea Time, and Equipment guides
-- Checklist progress with localStorage
+- Checklist progress with per-house localStorage
 - Export / Import progress as JSON
 
 ## Development
