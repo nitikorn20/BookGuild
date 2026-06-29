@@ -142,17 +142,39 @@ export function ClassTreeList({ paths }: { paths: ClassPath[] }) {
               </span>
               <ChevronRight size={18} aria-hidden="true" />
             </summary>
-            <div className="class-path">
-              {path.path.map((step) => (
-                <span key={step}>{step}</span>
+            <div className="class-route-summary">
+              <span>Focus: {path.focus.join(' / ')}</span>
+              <span>{path.steps.length} steps</span>
+            </div>
+            <ol className="class-route">
+              {path.steps.map((step, index) => (
+                <li key={`${path.characterId}-${step.className}-${index}`}>
+                  <div className="route-index">{index + 1}</div>
+                  <div className="route-card">
+                    <div className="route-card-title">
+                      <div>
+                        <span>{step.phase}</span>
+                        <h4>{step.className}</h4>
+                      </div>
+                      {step.optional ? <em>Optional</em> : null}
+                    </div>
+                    <div className="route-detail">
+                      <strong>ทำก่อน</strong>
+                      <p>{step.goal}</p>
+                    </div>
+                    <div className="route-detail next">
+                      <strong>ต่อไป</strong>
+                      <p>{step.moveOn}</p>
+                    </div>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <div className="route-notes">
+              {path.notes.map((note) => (
+                <span key={note}>{note}</span>
               ))}
             </div>
-            <p>Focus: {path.focus.join(' / ')}</p>
-            <ul>
-              {path.notes.map((note) => (
-                <li key={note}>{note}</li>
-              ))}
-            </ul>
           </details>
         )
       })}

@@ -44,8 +44,17 @@ export type Character = {
 export type ClassPath = {
   characterId: CharacterId
   path: string[]
+  steps: ClassStep[]
   focus: string[]
   notes: string[]
+}
+
+export type ClassStep = {
+  className: string
+  phase: string
+  goal: string
+  moveOn: string
+  optional?: boolean
 }
 
 export type RoadmapPhase = {
