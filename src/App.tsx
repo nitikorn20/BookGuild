@@ -234,7 +234,7 @@ function HomePage({
           <img src={assetPath('assets/items/tactical-map.svg')} alt="" />
           <div>
             <h3>Ch.1-3 focus</h3>
-            <p>Byleth Axe/Flying, Edelgard Axe/Authority, Hubert Reason</p>
+            <p>Byleth ฝึก Axe + Flying, Edelgard ฝึก Axe + Authority, Hubert ฝึก Reason</p>
           </div>
         </article>
       </div>

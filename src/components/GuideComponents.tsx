@@ -143,7 +143,7 @@ export function ClassTreeList({ paths }: { paths: ClassPath[] }) {
               <ChevronRight size={18} aria-hidden="true" />
             </summary>
             <div className="class-route-summary">
-              <span>Focus: {path.focus.join(' / ')}</span>
+              <span>Training: {formatSkillList(path.focus)}</span>
               <span>{path.steps.length} steps</span>
             </div>
             <ol className="class-route">
@@ -159,7 +159,7 @@ export function ClassTreeList({ paths }: { paths: ClassPath[] }) {
                       {step.optional ? <em>Optional</em> : null}
                     </div>
                     <div className="route-detail">
-                      <strong>ทำก่อน</strong>
+                      <strong>ฝึก/เก็บก่อน</strong>
                       <p>{step.goal}</p>
                     </div>
                     <div className="route-detail next">
@@ -180,6 +180,10 @@ export function ClassTreeList({ paths }: { paths: ClassPath[] }) {
       })}
     </div>
   )
+}
+
+function formatSkillList(skills: string[]) {
+  return skills.join(' + ')
 }
 
 export function RoadmapList({ phases }: { phases: RoadmapPhase[] }) {
