@@ -20,6 +20,7 @@ import {
   DeployTable,
   ProgressRing,
   RoadmapList,
+  RouteBuildPanel,
   RoutineList,
   SearchableGuide,
   Section,
@@ -157,6 +158,7 @@ function App() {
         {activeTab === 'more' ? <MorePage onOpen={openTab} /> : null}
         {activeTab === 'classes' ? (
           <Section eyebrow="Build path" title={`${guide.shortHouse} Class Tree`}>
+            <RouteBuildPanel builds={guide.routeBuilds} characters={guide.characters} showSpoilers={showSpoilers} />
             <ClassTreeList paths={guide.classPaths} characters={guide.characters} />
           </Section>
         ) : null}
@@ -166,7 +168,12 @@ function App() {
           </Section>
         ) : null}
         {activeTab === 'support' ? (
-          <SupportPage supports={guide.supports} spoilerDetails={guide.spoilerDetails} showSpoilers={showSpoilers} />
+          <SupportPage
+            guide={guide}
+            supports={guide.supports}
+            spoilerDetails={guide.spoilerDetails}
+            showSpoilers={showSpoilers}
+          />
         ) : null}
         {activeTab === 'gifts' ? (
           <Section eyebrow="Searchable" title={`${guide.shortHouse} Gift Guide`}>
@@ -313,6 +320,7 @@ function HomePage({
         <div className="notice-card">
           {showSpoilers ? <p>{guide.spoilerDetails.routeWarning}</p> : <p>{guide.spoilerNote}</p>}
         </div>
+        <RouteBuildPanel builds={guide.routeBuilds} characters={guide.characters} showSpoilers={showSpoilers} />
       </Section>
     </>
   )
@@ -406,10 +414,12 @@ function SecondaryNav({ activeTab, onOpen }: { activeTab: TabId; onOpen: (tab: T
 }
 
 function SupportPage({
+  guide,
   supports,
   spoilerDetails,
   showSpoilers,
 }: {
+  guide: HouseGuide
   supports: SupportGuide
   spoilerDetails: SpoilerDetails
   showSpoilers: boolean
@@ -456,6 +466,7 @@ function SupportPage({
               </article>
             ))}
           </div>
+          <RouteBuildPanel builds={guide.routeBuilds} characters={guide.characters} showSpoilers={showSpoilers} />
           <ul>
             {spoilerDetails.supportWarnings.map((warning) => (
               <li key={warning}>{warning}</li>

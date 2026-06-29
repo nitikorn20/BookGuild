@@ -51,6 +51,7 @@ export type HouseGuide = {
   routine: RoutineWeek[]
   supports: SupportGuide
   spoilerDetails: SpoilerDetails
+  routeBuilds: RouteEndingBuild[]
   gifts: GuideItem[]
   teaTopics: GuideItem[]
   checklist: ChecklistItem[]
@@ -70,6 +71,18 @@ export type SpoilerDetails = {
   routeWarning: string
   routes: Array<{ name: string; note: string }>
   supportWarnings: string[]
+}
+
+export type RouteEndingBuild = {
+  routeName: string
+  routeLabel: string
+  leaderId?: CharacterId
+  recommendedFinalClass: string
+  buildPath: string[]
+  fit: string
+  priorities: string[]
+  beforeSplit: string[]
+  cautions: string[]
 }
 
 export type ClassPath = {

@@ -6,6 +6,7 @@ import type {
   GuideItem,
   HouseGuide,
   RoadmapPhase,
+  RouteEndingBuild,
   RoutineWeek,
   SpoilerDetails,
   SupportGuide,
@@ -715,6 +716,30 @@ function supportGuide(sSupport: SupportGuide['sSupport'], pairings: string[]): S
   return { sSupport, pairings }
 }
 
+function routeBuild(
+  routeName: string,
+  routeLabel: string,
+  leaderId: CharacterId | undefined,
+  recommendedFinalClass: string,
+  buildPath: string[],
+  fit: string,
+  priorities: string[],
+  beforeSplit: string[],
+  cautions: string[],
+): RouteEndingBuild {
+  return {
+    routeName,
+    routeLabel,
+    leaderId,
+    recommendedFinalClass,
+    buildPath,
+    fit,
+    priorities,
+    beforeSplit,
+    cautions,
+  }
+}
+
 function checklistFor(items: Array<[string, string, CharacterId?]>): ChecklistItem[] {
   return items.map(([id, label, characterId]) => ({
     id,
@@ -759,6 +784,30 @@ export const houseGuides: HouseGuide[] = [
       ['Byleth x Edelgard', 'Ferdinand x Dorothea', 'Petra x Caspar', 'Linhardt x Lysithea ถ้า recruit Lysithea แล้ว'],
     ),
     spoilerDetails: spoilerDetailsFor('Black Eagles', 'Crimson Flower / Silver Snow'),
+    routeBuilds: [
+      routeBuild(
+        'Crimson Flower',
+        'Edelgard route ending',
+        'edelgard',
+        'Wyvern Lord',
+        ['Fighter', 'Brigand', 'Wyvern Rider', 'Wyvern Lord'],
+        'เป็น build ที่แรงและเคลื่อนที่ดีที่สุดสำหรับ Edelgard ถ้าตั้งใจเล่นฉากจบสาย Edelgard จริงจัง',
+        ['Axe', 'Flying', 'Authority', 'Death Blow จาก Brigand'],
+        ['คุย/ตาม event สำคัญของ Edelgard ให้ครบก่อน route split', 'Save แยกก่อน mission ใหญ่ช่วง Ch.11-12', 'เริ่มฝึก Flying ตั้งแต่กลางเกมถ้าจะไป Wyvern Lord'],
+        ['Emperor เข้าธีมและง่ายกว่า แต่ mobility ต่ำกว่า', 'ถ้าไม่อยากสปอยล์ตัวเอง ให้ดูแค่เป้าหมาย Axe + Flying ไว้ก่อน'],
+      ),
+      routeBuild(
+        'Silver Snow',
+        'Black Eagles alternate ending',
+        undefined,
+        'ไม่ใช้ Edelgard เป็นหัวหน้าทีมท้ายเกม',
+        ['Byleth: Fighter', 'Brigand', 'Wyvern Rider', 'Wyvern Lord'],
+        'สายนี้ไม่ใช่ฉากจบหัวหน้าบ้านแบบ Edelgard ดังนั้นอย่าวางแผนท้ายเกมโดยฝาก role หลักไว้กับ Edelgard',
+        ['Byleth เป็นแกน', 'Petra หรือ Ferdinand/Shamir เป็น physical carry', 'Linhardt/Dorothea คุม magic utility'],
+        ['Save แยกก่อน route split', 'ถ้ายังไม่แน่ใจ route อย่าทุ่ม resource เฉพาะ Edelgard มากเกินไป'],
+        ['ข้อมูลนี้เป็นสปอยล์ระดับ route availability', 'ถ้าตั้งใจ romance/ending กับ Edelgard ให้ระวังว่า route นี้ไม่ใช่เป้าหมายนั้น'],
+      ),
+    ],
     gifts: [
       gift('edelgard', ['Armored Bear Stuffy', 'Monarch Studies Book', 'Board Game']),
       gift('hubert', ['Coffee Beans', 'Board Game', 'The History of Fodlan']),
@@ -786,6 +835,8 @@ export const houseGuides: HouseGuide[] = [
       ['be-bernadetta-hit-20', 'Bernadetta ได้ Hit +20', 'bernadetta'],
       ['be-linhardt-bishop', 'Linhardt ได้ Bishop', 'linhardt'],
       ['be-edelgard-death-blow', 'Edelgard ได้ Death Blow', 'edelgard'],
+      ['be-route-save', 'Save แยกก่อน route split บ้านแดง', 'edelgard'],
+      ['be-edelgard-route-build', 'ถ้าเลือก Crimson Flower: Edelgard พร้อม Wyvern Lord path', 'edelgard'],
     ]),
   },
   {
@@ -822,6 +873,19 @@ export const houseGuides: HouseGuide[] = [
       ['Dimitri x Dedue', 'Felix x Sylvain', 'Annette x Mercedes', 'Ashe x Ingrid'],
     ),
     spoilerDetails: spoilerDetailsFor('Blue Lions', 'Azure Moon'),
+    routeBuilds: [
+      routeBuild(
+        'Azure Moon',
+        'Dimitri route ending',
+        'dimitri',
+        'Great Lord',
+        ['Soldier', 'Brigand', 'Cavalier หรือ Lord class', 'Great Lord'],
+        'Great Lord เข้ากับ route ending ของ Dimitri ที่สุดและใช้งานง่ายในรอบแรก โดยยังเก็บ Death Blow เพื่อให้ damage ไม่ตก',
+        ['Lance', 'Authority', 'Death Blow จาก Brigand', 'Battalion/Authority ดี ๆ'],
+        ['ดัน Lance + Authority ต่อเนื่อง', 'เก็บ Death Blow ก่อนล็อกเป็น class เฉพาะ', 'Save แยกก่อน mission ใหญ่ช่วง Ch.11-12'],
+        ['Paladin เดินไกลกว่าแต่ไม่เข้าธีมฉากจบเท่า Great Lord', 'อย่ากระจาย training ไปหลาย weapon เกินจำเป็น'],
+      ),
+    ],
     gifts: [
       gift('dimitri', ['Training Weight', 'Whetstone', 'Ceremonial Sword']),
       gift('dedue', ['Watering Can', 'Fishing Float', 'Exotic Spices']),
@@ -847,6 +911,7 @@ export const houseGuides: HouseGuide[] = [
       ['bl-ingrid-darting-blow', 'Ingrid ได้ Darting Blow', 'ingrid'],
       ['bl-sylvain-death-blow', 'Sylvain ได้ Death Blow', 'sylvain'],
       ['bl-annette-fiendish-blow', 'Annette ได้ Fiendish Blow', 'annette'],
+      ['bl-dimitri-route-build', 'Azure Moon: Dimitri พร้อม Great Lord path', 'dimitri'],
     ]),
   },
   {
@@ -883,6 +948,19 @@ export const houseGuides: HouseGuide[] = [
       ['Claude x Hilda', 'Lysithea x Lorenz', 'Marianne x Ignatz', 'Raphael x Leonie'],
     ),
     spoilerDetails: spoilerDetailsFor('Golden Deer', 'Verdant Wind'),
+    routeBuilds: [
+      routeBuild(
+        'Verdant Wind',
+        'Claude route ending',
+        'claude',
+        'Barbarossa',
+        ['Fighter', 'Archer', 'Brigand ทางเลือก', 'Wyvern Master', 'Barbarossa'],
+        'Barbarossa เป็นคำตอบที่ดีที่สุดสำหรับฉากจบ Claude เพราะได้ Bow + Flying + mobility โดยไม่ต้องฝึกนอกทางมาก',
+        ['Bow', 'Authority', 'Hit +20 จาก Archer', 'Death Blow ถ้ามีเวลาพอ'],
+        ['ดัน Bow + Authority เป็นหลัก', 'เก็บ Hit +20 ก่อนเข้าช่วงกลางเกม', 'Save แยกก่อน mission ใหญ่ช่วง Ch.11-12'],
+        ['Brigand/Death Blow เป็นทางเลือก ถ้ารอบแรก tempo ตึงให้ข้ามได้', 'อย่าฝึก Riding ให้ Claude ถ้าเป้าหมายคือ route ending นี้'],
+      ),
+    ],
     gifts: [
       gift('claude', ['Board Game', 'Exotic Spices', 'Riding Boots']),
       gift('hilda', ['Stylish Hair Clip', 'Gemstone Beads', 'Dapper Handkerchief']),
@@ -909,6 +987,7 @@ export const houseGuides: HouseGuide[] = [
       ['gd-marianne-bishop', 'Marianne ได้ Bishop', 'marianne'],
       ['gd-leonie-hit-20', 'Leonie ได้ Hit +20', 'leonie'],
       ['gd-raphael-death-blow', 'Raphael ได้ Death Blow', 'raphael'],
+      ['gd-claude-route-build', 'Verdant Wind: Claude พร้อม Barbarossa path', 'claude'],
     ]),
   },
 ]

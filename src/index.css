@@ -669,6 +669,81 @@ tr:last-child td {
   padding: 0 14px 14px 58px;
 }
 
+.route-build-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.route-build-card {
+  display: grid;
+  gap: 12px;
+  border: 1px solid rgba(215, 181, 109, 0.26);
+  border-radius: var(--radius);
+  padding: 14px;
+  background:
+    linear-gradient(135deg, rgba(215, 181, 109, 0.08), rgba(255, 255, 255, 0.02)),
+    var(--surface-2);
+}
+
+.route-build-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.route-build-title > div {
+  min-width: 0;
+}
+
+.route-build-title span,
+.route-build-columns strong,
+.route-build-warning strong {
+  display: block;
+  color: var(--gold);
+  font-size: 0.74rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.route-build-title h3 {
+  margin: 3px 0 0;
+  line-height: 1.16;
+}
+
+.route-build-card dl {
+  gap: 9px;
+}
+
+.build-chain {
+  color: var(--text);
+  font-weight: 750;
+}
+
+.route-build-columns {
+  display: grid;
+  gap: 10px;
+}
+
+.route-build-columns > div,
+.route-build-warning {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px;
+  background: rgba(8, 9, 13, 0.28);
+}
+
+.route-build-columns ul,
+.route-build-warning ul {
+  margin-top: 8px;
+}
+
+.route-build-columns li,
+.route-build-warning li {
+  color: var(--muted);
+  line-height: 1.42;
+}
+
 .timeline {
   display: grid;
   gap: 0;
@@ -1025,6 +1100,14 @@ textarea {
   }
 
   .spoiler-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .route-build-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .route-build-columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

@@ -14,6 +14,7 @@ import type {
   ClassPath,
   GuideItem,
   ProgressState,
+  RouteEndingBuild,
   RoadmapPhase,
   RoutineWeek,
 } from '../types'
@@ -175,6 +176,93 @@ export function ClassTreeList({ paths, characters }: { paths: ClassPath[]; chara
               ))}
             </div>
           </details>
+        )
+      })}
+    </div>
+  )
+}
+
+export function RouteBuildPanel({
+  builds,
+  characters,
+  showSpoilers,
+}: {
+  builds: RouteEndingBuild[]
+  characters: Character[]
+  showSpoilers: boolean
+}) {
+  if (!showSpoilers) {
+    return (
+      <div className="notice-card">
+        <p>
+          มี build ที่ผูกกับฉากจบ/route ของหัวหน้าบ้านอยู่ แต่ซ่อนชื่อ route และเงื่อนไขไว้ก่อน เปิด Spoilers on
+          เมื่อพร้อมวางแผนฉากจบละเอียด
+        </p>
+      </div>
+    )
+  }
+
+  return (
+    <div className="route-build-grid">
+      {builds.map((build) => {
+        const leader = build.leaderId ? findCharacter(characters, build.leaderId) : undefined
+        return (
+          <article key={build.routeName} className="route-build-card">
+            <div className="route-build-title">
+              <div>
+                <span>{build.routeLabel}</span>
+                <h3>{build.routeName}</h3>
+              </div>
+              {leader ? (
+                <span className="mini-character">
+                  <img src={leader.image} alt="" />
+                  {leader.shortName}
+                </span>
+              ) : null}
+            </div>
+            <dl>
+              <div>
+                <dt>Best final build</dt>
+                <dd>{build.recommendedFinalClass}</dd>
+              </div>
+              <div>
+                <dt>Tree ที่ควรไป</dt>
+                <dd className="build-chain">{build.buildPath.join(' -> ')}</dd>
+              </div>
+              <div>
+                <dt>เหตุผล</dt>
+                <dd>{build.fit}</dd>
+              </div>
+            </dl>
+            <div className="route-build-columns">
+              <div>
+                <strong>ต้องทำก่อน</strong>
+                <ul>
+                  {build.beforeSplit.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <strong>Priority</strong>
+                <ul>
+                  {build.priorities.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            {build.cautions.length ? (
+              <div className="route-build-warning">
+                <strong>ระวัง</strong>
+                <ul>
+                  {build.cautions.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+          </article>
         )
       })}
     </div>
