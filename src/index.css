@@ -671,6 +671,38 @@ textarea {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.subnav {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: 2px 0 4px;
+}
+
+.subnav::-webkit-scrollbar {
+  display: none;
+}
+
+.subnav button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  min-height: 42px;
+  padding: 0 12px;
+  color: var(--muted);
+  font-size: 0.86rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.subnav button.active {
+  border-color: rgba(215, 181, 109, 0.62);
+  color: #fff4cf;
+  background: rgba(215, 181, 109, 0.13);
+}
+
 .more-grid button {
   display: grid;
   place-items: center;

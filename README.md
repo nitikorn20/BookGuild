@@ -69,6 +69,8 @@ After pushing to GitHub:
 3. Set source to `GitHub Actions`.
 4. Push to `main`; the workflow will publish `dist/`.
 
+If an installed PWA still shows an older screen after a deploy, close the app and reopen it once. The service worker uses a versioned cache and network-first navigation, but mobile Safari can keep an already-open PWA view alive until the next launch.
+
 ## Asset Policy
 
 The included character and item visuals are original SVG placeholders. Do not commit ripped screenshots, portraits, icons, or item art from the game. If you add personal images later, put them under `public/assets/characters/` or `public/assets/items/` and update `src/games/fire-emblem-three-houses/data.ts`.

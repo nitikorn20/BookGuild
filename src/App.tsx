@@ -100,6 +100,10 @@ function App() {
       </header>
 
       <main>
+        {moreNav.some((item) => item.id === activeTab) ? (
+          <SecondaryNav activeTab={activeTab} onOpen={openTab} />
+        ) : null}
+
         {activeTab === 'home' ? (
           <HomePage
             progressPercent={progress.percent}
@@ -335,6 +339,28 @@ function MorePage({ onOpen }: { onOpen: (tab: TabId) => void }) {
         })}
       </div>
     </Section>
+  )
+}
+
+function SecondaryNav({ activeTab, onOpen }: { activeTab: TabId; onOpen: (tab: TabId) => void }) {
+  return (
+    <div className="subnav" aria-label="Guide section navigation">
+      {moreNav.map((item) => {
+        const Icon = item.icon
+        return (
+          <button
+            key={item.id}
+            type="button"
+            className={activeTab === item.id ? 'active' : ''}
+            onClick={() => onOpen(item.id)}
+            aria-pressed={activeTab === item.id}
+          >
+            <Icon size={17} aria-hidden="true" />
+            <span>{item.label}</span>
+          </button>
+        )
+      })}
+    </div>
   )
 }
 
