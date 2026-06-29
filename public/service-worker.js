@@ -1,4 +1,4 @@
-const cacheName = 'bookguild-fe3h-v2'
+const cacheName = 'bookguild-fe3h-v3'
 const appShell = [
   './',
   './index.html',
