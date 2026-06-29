@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+  <title>Caspar original placeholder portrait</title>
+  <rect width="160" height="160" rx="18" fill="#10131a"/>
+  <path d="M24 128 80 22l56 106-56 21z" fill="#2f5fba"/>
+  <circle cx="80" cy="74" r="30" fill="#d6a47b"/>
+  <path d="M42 146c8-31 25-49 38-49s30 18 38 49z" fill="#252b35"/>
+  <path d="M45 54c16-24 54-24 70 0-21-6-45-6-70 0z" fill="#314e8f"/>
+  <text x="80" y="89" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="34" font-weight="900" fill="#111a31">CA</text>
+</svg>

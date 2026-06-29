@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+  <title>Dorothea original placeholder portrait</title>
+  <rect width="160" height="160" rx="18" fill="#171015"/>
+  <path d="M22 132c8-60 28-92 58-92s50 32 58 92z" fill="#3a252d"/>
+  <circle cx="80" cy="75" r="31" fill="#d59e79"/>
+  <path d="M36 48c20-27 66-25 88 1-23-9-59-9-88-1z" fill="#22161b"/>
+  <path d="M42 146c8-31 26-49 38-49s30 18 38 49z" fill="#7f1827"/>
+  <text x="80" y="89" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="34" font-weight="900" fill="#f5f0e7">DO</text>
+</svg>

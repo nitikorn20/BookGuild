@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" role="img" aria-labelledby="title">
+  <title>Original black eagle crest</title>
+  <rect width="220" height="220" rx="28" fill="#11131a"/>
+  <path d="M110 18 196 68v84l-86 50-86-50V68z" fill="#7f1827"/>
+  <path d="M110 34 178 74v68l-68 40-68-40V74z" fill="#b92335"/>
+  <path d="M110 58c-27 16-49 35-66 58 25-8 44-7 58 2-10 9-21 20-32 34 22-6 39-17 51-32 11 15 28 26 51 32-11-14-22-25-32-34 14-9 33-10 58-2-17-23-39-42-66-58l-11 34z" fill="#08090d"/>
+  <circle cx="110" cy="108" r="16" fill="#d7b56d"/>
+  <path d="M81 37h58l-10 18H91z" fill="#d7b56d"/>
+</svg>

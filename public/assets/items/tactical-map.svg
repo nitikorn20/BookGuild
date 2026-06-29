@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title">
+  <title>Original tactical map icon</title>
+  <rect width="180" height="180" rx="24" fill="#181b24"/>
+  <path d="M35 38h110v104H35z" fill="#222838" stroke="#d7b56d" stroke-width="5"/>
+  <path d="M35 72h110M35 107h110M72 38v104M108 38v104" stroke="#3c4353" stroke-width="3"/>
+  <circle cx="72" cy="72" r="11" fill="#b92335"/>
+  <circle cx="108" cy="107" r="11" fill="#d7b56d"/>
+  <path d="M72 72 108 107" stroke="#f5f0e7" stroke-width="5" stroke-linecap="round"/>
+</svg>

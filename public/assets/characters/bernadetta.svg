@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+  <title>Bernadetta original placeholder portrait</title>
+  <rect width="160" height="160" rx="18" fill="#151119"/>
+  <path d="M24 128c10-54 28-91 56-91s46 37 56 91z" fill="#503069"/>
+  <circle cx="80" cy="74" r="30" fill="#f0c9ad"/>
+  <path d="M43 146c8-31 24-49 37-49s29 18 37 49z" fill="#1c1a24"/>
+  <path d="M48 54c13-24 49-27 64-1-19-4-40-4-64 1z" fill="#4b2a66"/>
+  <text x="80" y="89" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="34" font-weight="900" fill="#361b4d">BE</text>
+</svg>

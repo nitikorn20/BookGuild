@@ -1,0 +1,55 @@
+const cacheName = 'bookguild-fe3h-v1'
+const appShell = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './favicon.svg',
+  './apple-touch-icon.png',
+  './pwa-192.png',
+  './pwa-512.png',
+  './assets/items/black-eagle-crest.svg',
+  './assets/items/tactical-map.svg',
+  './assets/characters/byleth.svg',
+  './assets/characters/edelgard.svg',
+  './assets/characters/hubert.svg',
+  './assets/characters/petra.svg',
+  './assets/characters/bernadetta.svg',
+  './assets/characters/dorothea.svg',
+  './assets/characters/linhardt.svg',
+  './assets/characters/ferdinand.svg',
+  './assets/characters/shamir.svg',
+  './assets/characters/lysithea.svg',
+  './assets/characters/caspar.svg',
+]
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(cacheName).then((cache) => cache.addAll(appShell)))
+  self.skipWaiting()
+})
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) => Promise.all(keys.filter((key) => key !== cacheName).map((key) => caches.delete(key)))),
+  )
+  self.clients.claim()
+})
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return
+
+  event.respondWith(
+    caches.match(event.request).then((cached) => {
+      if (cached) return cached
+
+      return fetch(event.request)
+        .then((response) => {
+          const copy = response.clone()
+          caches.open(cacheName).then((cache) => cache.put(event.request, copy))
+          return response
+        })
+        .catch(() => caches.match('./index.html'))
+    }),
+  )
+})

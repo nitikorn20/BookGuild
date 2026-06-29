@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+  <title>Shamir original placeholder portrait</title>
+  <rect width="160" height="160" rx="18" fill="#0d1213"/>
+  <path d="M28 127c8-54 25-90 52-90s44 36 52 90z" fill="#2f5657"/>
+  <circle cx="80" cy="74" r="30" fill="#c79b7b"/>
+  <path d="M42 146c8-31 25-49 38-49s30 18 38 49z" fill="#263032"/>
+  <path d="M45 56c14-28 57-28 70 0-20-8-47-8-70 0z" fill="#1d2427"/>
+  <text x="80" y="89" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="34" font-weight="900" fill="#101719">SH</text>
+</svg>

@@ -1,0 +1,382 @@
+import type {
+  Character,
+  CharacterId,
+  ChecklistItem,
+  ClassPath,
+  GuideItem,
+  RoadmapPhase,
+  RoutineWeek,
+} from '../../types'
+import { assetPath } from '../../utils/assetPath'
+
+export const gameGuide = {
+  slug: 'fire-emblem-three-houses',
+  title: 'Fire Emblem: Three Houses',
+  subtitle: 'Black Eagles first playthrough',
+  house: 'Black Eagles',
+  theme: 'Crimson, gold, dark academy',
+  spoilerNote:
+    'ตั้งค่าเริ่มต้นเป็นคำแนะนำแบบไม่สปอยล์สำหรับผู้เล่นใหม่ ข้อมูล route-specific ให้เปิดเองเมื่อพร้อม',
+}
+
+export const primaryTeamIds: CharacterId[] = [
+  'byleth',
+  'edelgard',
+  'hubert',
+  'petra',
+  'bernadetta',
+  'dorothea',
+  'linhardt',
+  'ferdinand',
+]
+
+export const optionalSlotIds: CharacterId[] = ['ferdinand', 'shamir', 'lysithea']
+
+export const characters: Character[] = [
+  {
+    id: 'byleth',
+    name: 'Male Byleth',
+    shortName: 'Byleth',
+    initials: 'BY',
+    role: 'Frontline carry / flexible physical unit',
+    finalClass: 'Wyvern Lord',
+    skills: ['Death Blow', 'Hit +20', 'Authority', 'Axe Prowess'],
+    deployPriority: 'Core 5',
+    equipment: ['Sword of the Creator', 'Killer Axe+', 'Iron Axe+', 'March Ring'],
+    focus: ['Axe', 'Flying', 'Authority'],
+    image: assetPath('assets/characters/byleth.svg'),
+    tags: ['Core', 'Player unit', 'Physical'],
+  },
+  {
+    id: 'edelgard',
+    name: 'Edelgard',
+    shortName: 'Edelgard',
+    initials: 'ED',
+    role: 'Main lord / high power axe unit',
+    finalClass: 'Emperor or Wyvern Lord',
+    skills: ['Death Blow', 'Authority', 'Axe Prowess'],
+    deployPriority: 'Core 5',
+    equipment: ['Aymr', 'Killer Axe+', 'Brave Axe', 'Accuracy Ring'],
+    focus: ['Axe', 'Authority', 'Flying if Wyvern'],
+    image: assetPath('assets/characters/edelgard.svg'),
+    tags: ['Core', 'Lord', 'Physical'],
+  },
+  {
+    id: 'hubert',
+    name: 'Hubert',
+    shortName: 'Hubert',
+    initials: 'HU',
+    role: 'Dark magic nuke / debuff support',
+    finalClass: 'Dark Knight',
+    skills: ['Fiendish Blow', 'Reason Prowess', 'Black Magic Range +1'],
+    deployPriority: 'Core 5',
+    equipment: ['Magic Staff', 'Accuracy Ring'],
+    focus: ['Reason', 'Riding'],
+    image: assetPath('assets/characters/hubert.svg'),
+    tags: ['Core', 'Magic', 'Black Eagles'],
+  },
+  {
+    id: 'petra',
+    name: 'Petra',
+    shortName: 'Petra',
+    initials: 'PE',
+    role: 'Fast dodge striker / crit unit',
+    finalClass: 'Wyvern Lord',
+    skills: ['Death Blow', 'Darting Blow', 'Alert Stance', 'Axe Prowess'],
+    deployPriority: 'Core 5',
+    equipment: ['Killer Axe+', 'Killer Bow+', 'Evasion Ring'],
+    focus: ['Axe', 'Flying'],
+    image: assetPath('assets/characters/petra.svg'),
+    tags: ['Core', 'Speed', 'Physical'],
+  },
+  {
+    id: 'bernadetta',
+    name: 'Bernadetta',
+    shortName: 'Bernadetta',
+    initials: 'BE',
+    role: 'Bow damage / safe chip / boss control',
+    finalClass: 'Bow Knight',
+    skills: ['Hit +20', "Hunter's Volley", 'Bow Prowess'],
+    deployPriority: 'Deploy 6+',
+    equipment: ['Killer Bow+', 'Brave Bow', 'Accuracy Ring'],
+    focus: ['Bow', 'Riding'],
+    image: assetPath('assets/characters/bernadetta.svg'),
+    tags: ['Core', 'Bow', 'Utility'],
+  },
+  {
+    id: 'dorothea',
+    name: 'Dorothea',
+    shortName: 'Dorothea',
+    initials: 'DO',
+    role: 'Magic utility / linked attacks / backup heal',
+    finalClass: 'Gremory',
+    skills: ['Fiendish Blow', 'Reason Prowess', 'Faith utility'],
+    deployPriority: 'Deploy 7+',
+    equipment: ['Magic Staff', 'March Ring'],
+    focus: ['Reason', 'Faith'],
+    image: assetPath('assets/characters/dorothea.svg'),
+    tags: ['Core', 'Magic', 'Support'],
+  },
+  {
+    id: 'linhardt',
+    name: 'Linhardt',
+    shortName: 'Linhardt',
+    initials: 'LI',
+    role: 'Primary healer / warp utility',
+    finalClass: 'Bishop',
+    skills: ['Faith Prowess', 'White Magic Heal +10', 'Physic'],
+    deployPriority: 'Core 5',
+    equipment: ['Healing Staff', 'March Ring'],
+    focus: ['Faith'],
+    image: assetPath('assets/characters/linhardt.svg'),
+    tags: ['Core', 'Healer', 'Utility'],
+  },
+  {
+    id: 'ferdinand',
+    name: 'Ferdinand',
+    shortName: 'Ferdinand',
+    initials: 'FE',
+    role: 'Reliable physical flex / cavalry or wyvern',
+    finalClass: 'Paladin, Great Knight, or Wyvern Lord',
+    skills: ['Death Blow', 'Lance Prowess', 'Movement +1 if possible'],
+    deployPriority: 'Default slot 8',
+    equipment: ['Lance+', 'Killer Lance+', 'Shield or Evasion Ring'],
+    focus: ['Lance', 'Riding', 'Axe'],
+    image: assetPath('assets/characters/ferdinand.svg'),
+    tags: ['Default slot 8', 'Physical', 'Black Eagles'],
+  },
+  {
+    id: 'shamir',
+    name: 'Shamir',
+    shortName: 'Shamir',
+    initials: 'SH',
+    role: 'Low-maintenance archer recruit',
+    finalClass: 'Sniper or Bow Knight',
+    skills: ['Hit +20', "Hunter's Volley", 'Bow Prowess'],
+    deployPriority: 'Optional slot 8',
+    equipment: ['Killer Bow+', 'Brave Bow', 'Accuracy Ring'],
+    focus: ['Bow', 'Authority', 'Riding if Bow Knight'],
+    image: assetPath('assets/characters/shamir.svg'),
+    tags: ['Optional recruit', 'Bow', 'Low investment'],
+  },
+  {
+    id: 'lysithea',
+    name: 'Lysithea',
+    shortName: 'Lysithea',
+    initials: 'LY',
+    role: 'High burst magic recruit',
+    finalClass: 'Gremory',
+    skills: ['Fiendish Blow', 'Reason Prowess', 'Faith utility'],
+    deployPriority: 'Optional slot 8',
+    equipment: ['Magic Staff', 'Accuracy Ring'],
+    focus: ['Reason', 'Faith'],
+    image: assetPath('assets/characters/lysithea.svg'),
+    tags: ['Optional recruit', 'Magic', 'High investment'],
+  },
+  {
+    id: 'caspar',
+    name: 'Caspar',
+    shortName: 'Caspar',
+    initials: 'CA',
+    role: 'Backup brawler / axe unit',
+    finalClass: 'War Master',
+    skills: ['Death Blow', 'Brawling Prowess', 'Axe Prowess'],
+    deployPriority: 'Deploy 10 or support slot',
+    equipment: ['Gauntlets+', 'Killer Axe+'],
+    focus: ['Axe', 'Brawling'],
+    image: assetPath('assets/characters/caspar.svg'),
+    tags: ['Bench option', 'Physical', 'Black Eagles'],
+  },
+]
+
+export const classPaths: ClassPath[] = [
+  {
+    characterId: 'byleth',
+    path: ['Commoner', 'Fighter', 'Brigand', 'Archer', 'Wyvern Rider', 'Wyvern Lord'],
+    focus: ['Axe', 'Flying', 'Authority'],
+    notes: ['เก็บ Death Blow จาก Brigand', 'เก็บ Hit +20 จาก Archer ถ้ามีเวลา'],
+  },
+  {
+    characterId: 'edelgard',
+    path: ['Fighter', 'Brigand', 'Armored Knight or Wyvern Rider', 'Emperor or Wyvern Lord'],
+    focus: ['Axe', 'Authority', 'Flying if Wyvern'],
+    notes: ['Death Blow สำคัญมาก', 'ถ้าอยากเคลื่อนที่ไวให้ดัน Flying เร็วขึ้น'],
+  },
+  {
+    characterId: 'petra',
+    path: ['Fighter', 'Brigand', 'Pegasus Knight', 'Wyvern Rider', 'Wyvern Lord'],
+    focus: ['Axe', 'Flying'],
+    notes: ['Death Blow + Darting Blow ทำให้ช่วงกลางเกมลื่นขึ้น', 'เหมาะกับบทบาท dodge/crit'],
+  },
+  {
+    characterId: 'hubert',
+    path: ['Monk', 'Mage', 'Warlock or Dark Bishop', 'Dark Knight'],
+    focus: ['Reason', 'Riding'],
+    notes: ['Fiendish Blow คือเป้าหมายหลัก', 'Riding ให้ค่อย ๆ ดันระหว่างทาง'],
+  },
+  {
+    characterId: 'dorothea',
+    path: ['Monk', 'Mage', 'Warlock', 'Gremory'],
+    focus: ['Reason', 'Faith'],
+    notes: ['Fiendish Blow ก่อน', 'Faith ช่วยให้ utility ดีขึ้น'],
+  },
+  {
+    characterId: 'bernadetta',
+    path: ['Fighter', 'Archer', 'Sniper', 'Bow Knight'],
+    focus: ['Bow', 'Riding'],
+    notes: ['Hit +20 ทำให้ยิงนิ่งขึ้น', "Sniper มี Hunter's Volley ที่ใช้ได้นาน"],
+  },
+  {
+    characterId: 'linhardt',
+    path: ['Monk', 'Priest', 'Bishop'],
+    focus: ['Faith'],
+    notes: ['ไม่ต้องกระจายหลายสาย', 'ให้ทำหน้าที่ heal/Physic/Warp ให้มั่นคง'],
+  },
+  {
+    characterId: 'ferdinand',
+    path: ['Soldier or Fighter', 'Brigand', 'Cavalier', 'Paladin or Great Knight or Wyvern Lord'],
+    focus: ['Lance', 'Riding', 'Axe'],
+    notes: ['เป็น slot 8 ที่ลงตัวสุดสำหรับรอบแรก', 'ถ้าทีมขาด mobility ให้ไป cavalry/wyvern'],
+  },
+]
+
+export const deployPriority = [
+  { size: '5 units', members: ['Byleth', 'Edelgard', 'Petra', 'Hubert', 'Linhardt'] },
+  { size: '6 units', members: ['+ Bernadetta'] },
+  { size: '7 units', members: ['+ Dorothea'] },
+  { size: '8 units', members: ['+ Ferdinand as default', 'or Shamir/Lysithea if recruited'] },
+  { size: '10 units', members: ['+ Caspar', '+ recruit/support unit'] },
+]
+
+export const roadmap: RoadmapPhase[] = [
+  {
+    id: 'ch1-3',
+    title: 'Ch.1-3: ตั้งแกนทีม',
+    summary: 'โฟกัส motivation, Faculty Training, และเริ่มปั้นสายหลักของทีม',
+    goals: [
+      'Byleth: Axe/Flying',
+      'Edelgard: Axe/Authority',
+      'Petra: Axe/Flying',
+      'Hubert: Reason',
+      'Explore เพื่อเติม Motivation และ Faculty Training',
+    ],
+  },
+  {
+    id: 'ch4-6',
+    title: 'Ch.4-6: Mastery phase',
+    summary: 'เริ่มเก็บ class mastery สำคัญก่อนขยับไปสายกลางเกม',
+    goals: ['Brigand: Death Blow', 'Mage: Fiendish Blow', 'Archer: Hit +20', 'ลด EXP ที่กระจายไปตัวสำรอง'],
+  },
+  {
+    id: 'ch7-9',
+    title: 'Ch.7-9: Specialize',
+    summary: 'เริ่มให้แต่ละคนเข้าบทบาทที่ชัดขึ้น และทำ paralogue ที่สำคัญเมื่อพร้อม',
+    goals: ['Petra เข้า Pegasus Knight', 'Bernadetta เข้า Sniper', 'เริ่มทำ Paralogue สำคัญ', 'คุมทีมหลัก 7-8 คน'],
+  },
+  {
+    id: 'ch10-12',
+    title: 'Ch.10-12: เตรียม Advanced/Master',
+    summary: 'ดัน skill rank, support, และ equipment ก่อนช่วงสำคัญของเกม',
+    goals: ['เตรียม Advanced/Master Class', 'เร่ง Support คู่ที่ต้องการ', 'ซ่อม/อัปเกรดอาวุธ', 'เก็บ ring/staff ให้ตัวหลัก'],
+  },
+  {
+    id: 'post-timeskip',
+    title: 'After Timeskip',
+    summary: 'ส่วนนี้ไม่ลงรายละเอียดเนื้อเรื่องเพื่อเลี่ยงสปอยล์',
+    goals: ['ใช้ Final Class', 'ล็อกทีมหลัก 7-8 คน', 'อย่ากระจาย EXP ไปตัวสำรองมากเกินไป', 'เปิด route-specific notes เมื่อพร้อม'],
+  },
+]
+
+export const routine: RoutineWeek[] = [
+  {
+    id: 'week-1',
+    title: 'Week 1: Explore',
+    tasks: [
+      'กินข้าวกับทีมหลัก 2 รอบ',
+      'Faculty Training ให้ Byleth: Axe/Flying',
+      'Gift ให้คนที่ใช้จริงหรือคู่ที่ต้องการ',
+      'ปลูกผัก / เก็บของ / คุย Support',
+    ],
+  },
+  {
+    id: 'week-2',
+    title: 'Week 2: Battle',
+    tasks: [
+      'Auxiliary Battle เพื่อเก็บ Class Mastery',
+      'ให้คนที่ยังไม่ Master Brigand/Mage/Archer ลงบ่อย',
+      'ลดตัวสำรองถ้า EXP กระจาย',
+    ],
+  },
+  {
+    id: 'week-3',
+    title: 'Week 3: Explore',
+    tasks: [
+      'เติม Motivation',
+      'Tea Time กับ Edelgard หรือคู่ Support ที่ต้องการ',
+      'Recruit เป้าหมาย เช่น Lysithea/Shamir ถ้าต้องการ',
+    ],
+  },
+  {
+    id: 'week-4',
+    title: 'Week 4: Battle / Seminar',
+    tasks: ['Battle ถ้าต้องเก็บ Level/Skill', 'Seminar เฉพาะ Motivation ต่ำ', 'Rest ใช้น้อย ยกเว้นจำเป็น'],
+  },
+]
+
+export const supports = {
+  sSupport: [
+    { name: 'Edelgard', note: 'เข้าธีมบ้านแดงมากที่สุด แต่รายละเอียด route ให้เปิดเองเมื่อพร้อม' },
+    { name: 'Dorothea', note: 'ตัวเลือก romance ที่ดีและไม่กดดัน route-specific มาก' },
+    { name: 'Petra', note: 'ตัวเลือกที่ดี ถ้าชอบสาย fast physical และธีม Brigid' },
+  ],
+  pairings: [
+    'Byleth x Edelgard',
+    'Ferdinand x Dorothea',
+    'Petra x Caspar',
+    'Linhardt x Lysithea if recruited',
+    'Hubert x Edelgard เข้าธีม แต่ถ้า Byleth คู่ Edelgard ให้ระวัง ending',
+  ],
+}
+
+export const gifts: GuideItem[] = [
+  { characterId: 'edelgard', items: ['Armored Bear Stuffy', 'Monarch Studies Book', 'Board Game'] },
+  { characterId: 'hubert', items: ['Coffee Beans', 'Board Game', 'The History of Fodlan'] },
+  { characterId: 'petra', items: ['Hunting Dagger', 'Exotic Spices', 'Smoked Meat'] },
+  { characterId: 'dorothea', items: ['Rose', 'Stylish Hair Clip', 'Gemstone Beads'] },
+  { characterId: 'linhardt', items: ['Fishing Float', 'Book of Crest Designs'] },
+  { characterId: 'bernadetta', items: ['Watering Can', 'Pitcher Plant', 'Dapper Handkerchief'] },
+  { characterId: 'ferdinand', items: ['Riding Boots', 'Whetstone', 'Tea Leaves'] },
+]
+
+export const teaTopics: GuideItem[] = [
+  { characterId: 'edelgard', items: ['Future plans', 'The monastery', "Fodlan's future"] },
+  { characterId: 'dorothea', items: ['Romance', 'Fashion', 'The opera'] },
+  { characterId: 'petra', items: ['Training', 'Brigid', 'Swimming', 'The ocean'] },
+  { characterId: 'hubert', items: ['Strategy', 'Edelgard', 'Monastery security'] },
+  { characterId: 'linhardt', items: ['Crests', 'Research', 'Sleeping', 'Fishing'] },
+  { characterId: 'bernadetta', items: ['Plants', 'Hobbies', 'Quiet places', 'Drawing'] },
+]
+
+export const checklist: ChecklistItem[] = [
+  { id: 'byleth-death-blow', label: 'Byleth ได้ Death Blow', characterId: 'byleth', group: 'Class Mastery' },
+  { id: 'byleth-hit-20', label: 'Byleth ได้ Hit +20', characterId: 'byleth', group: 'Class Mastery' },
+  { id: 'petra-death-blow', label: 'Petra ได้ Death Blow', characterId: 'petra', group: 'Class Mastery' },
+  { id: 'petra-darting-blow', label: 'Petra ได้ Darting Blow', characterId: 'petra', group: 'Class Mastery' },
+  { id: 'hubert-fiendish-blow', label: 'Hubert ได้ Fiendish Blow', characterId: 'hubert', group: 'Magic Mastery' },
+  { id: 'dorothea-fiendish-blow', label: 'Dorothea ได้ Fiendish Blow', characterId: 'dorothea', group: 'Magic Mastery' },
+  { id: 'bernadetta-hit-20', label: 'Bernadetta ได้ Hit +20', characterId: 'bernadetta', group: 'Class Mastery' },
+  { id: 'linhardt-bishop', label: 'Linhardt ได้ Bishop', characterId: 'linhardt', group: 'Final Build' },
+  { id: 'edelgard-death-blow', label: 'Edelgard ได้ Death Blow', characterId: 'edelgard', group: 'Class Mastery' },
+]
+
+export const equipmentNotes = characters
+  .filter((character) => primaryTeamIds.includes(character.id))
+  .map((character) => ({
+    characterId: character.id,
+    items: character.equipment,
+    notes: character.role,
+  }))
+
+export function findCharacter(id: CharacterId) {
+  return characters.find((character) => character.id === id)
+}

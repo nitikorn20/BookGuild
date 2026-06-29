@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+  <title>Ferdinand original placeholder portrait</title>
+  <rect width="160" height="160" rx="18" fill="#17120d"/>
+  <path d="M23 129 80 20l57 109-57 22z" fill="#a85822"/>
+  <circle cx="80" cy="73" r="30" fill="#e3b083"/>
+  <path d="M42 146c8-31 25-49 38-49s30 18 38 49z" fill="#372219"/>
+  <path d="M47 52c16-26 50-28 66 0-20-6-41-6-66 0z" fill="#e78b2f"/>
+  <text x="80" y="89" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="34" font-weight="900" fill="#4a2412">FE</text>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+  <title>Lysithea original placeholder portrait</title>
+  <rect width="160" height="160" rx="18" fill="#151118"/>
+  <path d="M24 128c10-56 27-92 56-92s46 36 56 92z" fill="#d5d5df"/>
+  <circle cx="80" cy="74" r="30" fill="#efccb7"/>
+  <path d="M40 146c9-31 27-49 40-49s31 18 40 49z" fill="#4d314d"/>
+  <path d="M47 54c15-25 51-25 66 0-20-5-43-5-66 0z" fill="#f4f4f1"/>
+  <text x="80" y="89" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="34" font-weight="900" fill="#4b264b">LY</text>
+</svg>

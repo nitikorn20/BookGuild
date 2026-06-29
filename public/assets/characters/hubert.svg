@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+  <title>Hubert original placeholder portrait</title>
+  <rect width="160" height="160" rx="18" fill="#0b0d12"/>
+  <path d="M26 34h108l-18 104H44z" fill="#2c1a33"/>
+  <circle cx="80" cy="68" r="29" fill="#d6c4aa"/>
+  <path d="M41 145c8-30 26-49 39-49s31 19 39 49z" fill="#15151c"/>
+  <path d="M45 58c18-28 51-27 70 0-22-8-46-8-70 0z" fill="#0a0a0c"/>
+  <text x="80" y="88" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="34" font-weight="900" fill="#1b1120">HU</text>
+</svg>

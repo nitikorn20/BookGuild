@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+  <title>Linhardt original placeholder portrait</title>
+  <rect width="160" height="160" rx="18" fill="#101713"/>
+  <path d="M25 130c9-58 28-94 55-94s46 36 55 94z" fill="#38634c"/>
+  <circle cx="80" cy="75" r="30" fill="#ead0b1"/>
+  <path d="M42 146c8-30 25-48 38-48s30 18 38 48z" fill="#203327"/>
+  <path d="M50 54c15-25 45-25 60 0-18-6-38-6-60 0z" fill="#d7b56d"/>
+  <text x="80" y="89" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="34" font-weight="900" fill="#18351f">LI</text>
+</svg>

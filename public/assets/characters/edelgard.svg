@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-labelledby="title">
+  <title>Edelgard original placeholder portrait</title>
+  <rect width="160" height="160" rx="18" fill="#150d13"/>
+  <path d="M80 14 140 52v58l-60 36-60-36V52z" fill="#b92335"/>
+  <path d="M44 39h72l-13 21 13 21H44l13-21z" fill="#d7b56d"/>
+  <circle cx="80" cy="77" r="31" fill="#f0d7bd"/>
+  <path d="M38 146c8-32 27-50 42-50s34 18 42 50z" fill="#351923"/>
+  <text x="80" y="89" text-anchor="middle" font-family="system-ui,Segoe UI,sans-serif" font-size="34" font-weight="900" fill="#7f1827">ED</text>
+</svg>
