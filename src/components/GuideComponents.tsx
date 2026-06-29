@@ -71,16 +71,16 @@ export function CharacterCard({ character }: { character: Character }) {
             <dd>{character.finalClass}</dd>
           </div>
           <div>
-            <dt>Skill priority</dt>
-            <dd>{character.skills.join(' / ')}</dd>
+            <dt>Skill ที่ควรเก็บ</dt>
+            <dd>{character.skills.join(' + ')}</dd>
           </div>
           <div>
-            <dt>Focus</dt>
-            <dd>{character.focus.join(' / ')}</dd>
+            <dt>Training</dt>
+            <dd>{formatSkillList(character.focus)}</dd>
           </div>
           <div>
             <dt>Equipment</dt>
-            <dd>{character.equipment.join(' / ')}</dd>
+            <dd>{character.equipment.join(', ')}</dd>
           </div>
         </dl>
         <div className="tag-row">
@@ -111,15 +111,15 @@ export function DeployTable({ rows }: { rows: { size: string; members: string[] 
       <table>
         <thead>
           <tr>
-            <th>Deploy size</th>
-            <th>Priority</th>
+            <th>จำนวนที่ลงสนามได้</th>
+            <th>ลำดับคนที่ควรใส่ทีม</th>
           </tr>
         </thead>
         <tbody>
           {rows.map((row) => (
             <tr key={row.size}>
               <td>{row.size}</td>
-              <td>{row.members.join(' / ')}</td>
+              <td>{row.members.join(' | ')}</td>
             </tr>
           ))}
         </tbody>
@@ -156,7 +156,7 @@ export function ClassTreeList({ paths }: { paths: ClassPath[] }) {
                         <span>{step.phase}</span>
                         <h4>{step.className}</h4>
                       </div>
-                      {step.optional ? <em>Optional</em> : null}
+                      {step.optional ? <em>ทางเลือก</em> : null}
                     </div>
                     <div className="route-detail">
                       <strong>ฝึก/เก็บก่อน</strong>

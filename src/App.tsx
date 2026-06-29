@@ -35,6 +35,7 @@ import {
   roadmap,
   routine,
   supports,
+  spoilerDetails,
   teaTopics,
   gifts,
   findCharacter,
@@ -214,7 +215,7 @@ function HomePage({
           <span>{gameGuide.house}</span>
           <h2>มือถือข้างจอยสำหรับรอบแรกบ้านแดง</h2>
           <p>
-            Team, Class, Gift, Tea Time และ Checklist อยู่ในที่เดียว เน้นอ่านเร็ว แตะง่าย และไม่สปอยล์ route สำคัญ
+            Team, Class, Gift, Tea Time และ Checklist อยู่ในที่เดียว เน้นอ่านเร็ว แตะง่าย และซ่อนข้อมูลเนื้อเรื่องสำคัญไว้ก่อน
           </p>
         </div>
         <div className="hero-art" aria-hidden="true">
@@ -233,7 +234,7 @@ function HomePage({
         <article className="stat-card">
           <img src={assetPath('assets/items/tactical-map.svg')} alt="" />
           <div>
-            <h3>Ch.1-3 focus</h3>
+            <h3>Ch.1-3 training</h3>
             <p>Byleth ฝึก Axe + Flying, Edelgard ฝึก Axe + Authority, Hubert ฝึก Reason</p>
           </div>
         </article>
@@ -267,7 +268,7 @@ function HomePage({
         <div className="notice-card">
           {showSpoilers ? (
             <p>
-              Black Eagles มี route ที่แตกแขนงภายหลัง จึงแยกข้อมูล route-specific ไว้ไม่ให้ปนกับ guide รอบแรก
+              Black Eagles มีทางแยกเนื้อเรื่องภายหลัง จึงแยกข้อมูลที่อาจสปอยล์ไว้ในหน้า Support และ Route Notes
             </p>
           ) : (
             <p>{gameGuide.spoilerNote}</p>
@@ -297,7 +298,7 @@ function TeamPage({ optionalSlot, setOptionalSlot }: TeamPageProps) {
           ))}
         </div>
       </Section>
-      <Section eyebrow="Deploy order" title="Deploy Priority">
+      <Section eyebrow="ลำดับลงสนาม" title="จัดทีมตามจำนวนช่องที่ลงได้">
         <DeployTable rows={deployPriority} />
       </Section>
     </>
@@ -306,7 +307,7 @@ function TeamPage({ optionalSlot, setOptionalSlot }: TeamPageProps) {
 
 function SlotPicker({ optionalSlot, setOptionalSlot }: TeamPageProps) {
   return (
-    <div className="slot-picker" aria-label="Optional slot selector">
+    <div className="slot-picker" aria-label="ตัวเลือกช่องที่ 8">
       {optionalSlotIds.map((id) => {
         const character = findCharacter(id)
         return (
@@ -366,7 +367,7 @@ function SecondaryNav({ activeTab, onOpen }: { activeTab: TabId; onOpen: (tab: T
 
 function SupportPage({ showSpoilers }: { showSpoilers: boolean }) {
   return (
-    <Section eyebrow="Relationship" title="Support / Romance">
+    <Section eyebrow="Relationship" title="Support และ Romance">
       <div className="support-grid">
         <article className="support-card">
           <h3>Male Byleth S-Support</h3>
@@ -390,9 +391,30 @@ function SupportPage({ showSpoilers }: { showSpoilers: boolean }) {
       </div>
       {!showSpoilers ? (
         <div className="notice-card">
-          <p>คำเตือน: route-specific ending ถูกซ่อนไว้ ถ้าต้องการวาง ending แบบละเอียดให้เปิด Spoilers on</p>
+          <p>คำเตือน: ข้อมูลทางแยกเนื้อเรื่องและ ending ถูกซ่อนไว้ ถ้าต้องการวางแผนแบบละเอียดให้เปิด Spoilers on</p>
         </div>
-      ) : null}
+      ) : (
+        <div className="spoiler-panel">
+          <div className="spoiler-banner">
+            <Shield size={18} aria-hidden="true" />
+            <strong>เปิดข้อมูลที่มีสปอยล์แล้ว</strong>
+          </div>
+          <p>{spoilerDetails.routeWarning}</p>
+          <div className="spoiler-grid">
+            {spoilerDetails.routes.map((route) => (
+              <article key={route.name}>
+                <h3>{route.name}</h3>
+                <p>{route.note}</p>
+              </article>
+            ))}
+          </div>
+          <ul>
+            {spoilerDetails.supportWarnings.map((warning) => (
+              <li key={warning}>{warning}</li>
+            ))}
+          </ul>
+        </div>
+      )}
     </Section>
   )
 }
